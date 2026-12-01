@@ -9,3 +9,5 @@ NovelStudio：基于 Google Antigravity 的中文小说 AI 创作工作室。
 - [最终一致性审核](docs/design/FINAL_DESIGN_REVIEW.md)
 - [V0.1 开发计划（M0–M6）](docs/development/V0.1_DEVELOPMENT_PLAN.md)
 - 下一步：M0 Antigravity 实机验证。尚未执行工程或文学验收。
+
+- [完整文档中心](docs/README.md) — 按主题查阅全部设计规范与开发任务。

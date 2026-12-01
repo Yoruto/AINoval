@@ -11,6 +11,10 @@ AINoval（NovelStudio）是面向中文小说的 AI 协作工作室，仅以 Goo
 | D05 核心创作 Workflow | [D05_CORE_WORKFLOWS.md](D05_CORE_WORKFLOWS.md) | FROZEN |
 | D06 Antigravity 工程实现 | [D06_ANTIGRAVITY_IMPLEMENTATION.md](D06_ANTIGRAVITY_IMPLEMENTATION.md) | FROZEN |
 
+## 专题化文档
+
+完整专题导航见 [文档中心](../README.md)。原 D01–D06 文件保留总纲及原章节导航；详细规范迁移至各模块目录，不改变冻结决策。开发任务见 [M0–M6 与测试矩阵](../development/README.md)。
+
 ## 路线迁移
 
 原 D04–D20 议程由新 D04–D06 替代，不再逐项冻结普通设计决策。历史模块映射如下（不是新增模块）：
