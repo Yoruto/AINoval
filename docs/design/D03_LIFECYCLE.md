@@ -286,4 +286,4 @@ F01–10 全部确认；F05 独立 Completion、F07 导出编号修订正式生�
 
 ## 12. 当前讨论停止点
 
-D01–D03 已正式冻结；D04 Agents 与 Skills 已确认，见 [D04](D04_AGENTS_AND_SKILLS.md)。下一步 D05 核心创作 Workflow，之后 D06 Antigravity 工程实现。本次仅整理设计，不实施代码或自动化配置。
+D01–D03 已正式冻结；D04 Agents 与 Skills 已确认，见 [D04](D04_AGENTS_AND_SKILLS.md)。[D05](D05_CORE_WORKFLOWS.md) 与 [D06](D06_ANTIGRAVITY_IMPLEMENTATION.md) 已冻结，总体设计完成；进入 M0–M6 开发，所有工程测试仍待执行。

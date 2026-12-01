@@ -1,6 +1,6 @@
 # AINoval — 设计基线与讨论进度
 
-AINoval（NovelStudio）是面向中文小说的 AI 协作工作室，仅以 Google Antigravity 为目标平台。2026-12-01 作者确认压缩路线，并确认 D03-10 B、D04 B、D05 B。本文为设计索引，不代表实现结果。
+AINoval（NovelStudio）是面向中文小说的 AI 协作工作室，仅以 Google Antigravity 为目标平台。2026-12-01 作者确认压缩路线，并确认 D03-10 B、D04 B、D05 B、D06 B。本文为设计索引，不代表实现结果。
 
 | 模块 | 文档 | 状态 |
 |---|---|---|
@@ -9,7 +9,7 @@ AINoval（NovelStudio）是面向中文小说的 AI 协作工作室，仅以 Goo
 | D03 小说项目生命周期 | [D03_LIFECYCLE.md](D03_LIFECYCLE.md) | FROZEN |
 | D04 Agents 与 Skills | [D04_AGENTS_AND_SKILLS.md](D04_AGENTS_AND_SKILLS.md) | FROZEN |
 | D05 核心创作 Workflow | [D05_CORE_WORKFLOWS.md](D05_CORE_WORKFLOWS.md) | FROZEN |
-| D06 Antigravity 工程实现 | 待设计 | NEXT |
+| D06 Antigravity 工程实现 | [D06_ANTIGRAVITY_IMPLEMENTATION.md](D06_ANTIGRAVITY_IMPLEMENTATION.md) | FROZEN |
 
 ## 路线迁移
 
@@ -34,7 +34,11 @@ D05 覆盖从创意、设定、剧情规划到章节生产、独立审稿、定�
 - FROZEN 指作者确认业务设计，不表示工程已实现；后续明确作者决定优先于历史提案。
 - D02 AP02 是条件自动归档，配置不自动生成授权；D03 B 是稳定生命周期与动态策略，九阶段不强制线性，独立 Completion，导出 XP01–04。
 - D04 B 为九类岗位、十五个初始 Skills、独立审稿与受控自主进化。文学方法优先 Skills，普通实现采用合理默认；不自研通用编排框架。
-- 工程可简化，不能降低 D01–D03 治理、质量、项目隔离、可信提交和独立评价门禁。原生能力、权限及实际数据协议待 D06 验证。
+- 工程可简化，不能降低 D01–D03 治理、质量、项目隔离、可信提交和独立评价门禁。原生能力、权限及实际数据协议按 D06 基线在 M0–M6 实测。
 - 真实创作尽早启动；单章、三章到完整验收逐步推进。既有二十章、短篇完整生命周期、千章模拟等验收目标保留；目前尚未执行。
 - D05 B 为目标驱动与六个标准业务 Workflow，章节契约、场景创作、独立审核、原子归档及进化闭环。
-- 当前讨论点：D06 整体工程方案；确认后整理入库并进入 V0.1 开发。
+- D06 B 为原生工作区 + 轻量 Python 工具、独立项目、不可变快照/HEAD、可信提交与受控进化。
+
+## 总体设计结束
+
+D01–D06 全部 FROZEN，后续不新增总体设计模块。详见 [最终一致性审核](FINAL_DESIGN_REVIEW.md) 与 [V0.1 开发计划](../development/V0.1_DEVELOPMENT_PLAN.md)。当前实施 NOT STARTED，下一步 M0-01；M0–M6 未执行，实机安全及自主发布可行性待验证。
