@@ -24,7 +24,7 @@
 
 AINoval 是面向中文小说的多 Agent 创作工作室，而不是单一提示词生成器。AI 承担创意、策划、研究、实际写作、审稿、修订、归档和能力优化，作者掌握最终治理权。辅助创作、协作创作、全自动创作三种模式共享同一业务核心，自动化程度不等于授权等级。默认协作；具体模式在 D04 细化。
 
-唯一目标 Agent 平台为 Google Antigravity。优先使用其原生能力，不设计 Codex、LangGraph、CrewAI 等外部编排兼容层或自研通用 Agent 引擎。Rules、Skills、Subagents、Dynamic Workflows、Hooks、Artifacts、Git 等是拟考察的机制，具体名称、可用性、加载路径、并行能力、安全边界均须在 D19/D20 实机验证。确定性 Python 程序属于业务辅助，不是替代平台的 Agent 框架。
+唯一目标 Agent 平台为 Google Antigravity。优先使用其原生能力，不设计 Codex、LangGraph、CrewAI 等外部编排兼容层或自研通用 Agent 引擎。Rules、Skills、Subagents、Dynamic Workflows、Hooks、Artifacts、Git 等是拟考察的机制，具体名称、可用性、加载路径、并行能力、安全边界均须在 D06 实机验证。确定性 Python 程序属于业务辅助，不是替代平台的 Agent 框架。
 
 作品分类采用四个独立维度，允许组合：
 
@@ -74,7 +74,7 @@ Genre Pack 提供创作方法、质量重点、建议配置和可扩展能力，
 
 不同 Genre Pack 可以调整软性重点，不得降低共同底线。AI 味优化以真实文学质量为目标，不以规避平台检测或单一 AI 检测器分数为验收标准。不能把单次模型分数当作客观结论。
 
-章节按 S/A/B/C（核心/重要/普通/过渡）调整资源和审核深度，所有等级遵守共同底线。问题分 P0（硬约束）、P1（严重质量）、P2（阅读体验）、P3（局部）、P4（主观建议）。优先最小必要修订；保留原稿、差异、审核依据和回滚能力。预算耗尽或反复修订无收益时停止，重大未解决问题升级。曾讨论每级修订轮次 3/2/2/1，仅为建议，D15/D18/D04 确定具体预算与门限。
+章节按 S/A/B/C（核心/重要/普通/过渡）调整资源和审核深度，所有等级遵守共同底线。问题分 P0（硬约束）、P1（严重质量）、P2（阅读体验）、P3（局部）、P4（主观建议）。优先最小必要修订；保留原稿、差异、审核依据和回滚能力。预算耗尽或反复修订无收益时停止，重大未解决问题升级。曾讨论每级修订轮次 3/2/2/1，仅为建议，D04 确定初始修订预算，D05 细化循环，D06 验证门限。
 
 ## 5. 参考研究与知识提炼（D01-05）
 
@@ -134,7 +134,7 @@ V0.1 不做多小说并行自动生产、云端同步、插件包管理器、多
 9. 实际文件访问控制、可信提交者、独立审计/发布门禁需验证。若平台权限无法可靠隔离，则限制自动正式提交与发布；不能以提示词、Git 或哈希声称实现安全保障。
 10. 不引入无必要后台服务、数据库服务器或自研编排框架。
 
-逻辑目录建议（非 Antigravity 原生约定）：.agents/、workflows/、scripts/、schemas/、templates/、studio/、novels/<project-id>/、registry/、evaluations/、tests/、docs/。D19/D20 确认具体发现机制、路径、权限和协议。
+逻辑目录建议（非 Antigravity 原生约定）：.agents/、workflows/、scripts/、schemas/、templates/、studio/、novels/<project-id>/、registry/、evaluations/、tests/、docs/。D06 确认具体发现机制、路径、权限和协议。
 
 ## 10. V0.1 范围（D01-10）
 
@@ -169,14 +169,14 @@ E1–E4 是能力范围，不是权限等级；EP 权限另见 D02。必须实�
 
 W05：构建上下文→章节导演细纲→审核→按场景顺序写作→确定性检查→独立审稿→总编辑裁决→定向修订→独立复验→有效授权下归档→事实及状态事务更新。
 
-候选岗位：chief-editor、story-architect、world-designer、character-designer、chapter-director、style-researcher、researcher、novelist、plot-critic、character-critic、literary-critic、reader-simulator、reviser、archivist、learning-analyst、workflow-optimizer。具体职责、是否合并与实际平台映射在 D09/D19 确定。
+候选岗位：chief-editor、story-architect、world-designer、character-designer、chapter-director、style-researcher、researcher、novelist、plot-critic、character-critic、literary-critic、reader-simulator、reviser、archivist、learning-analyst、workflow-optimizer。以上为历史候选岗位；D04 已确认合并为九类岗位，实际平台映射在 D06 验证。
 
 ### 10.2 验收与里程碑
 
 七个建议里程碑：工程基础、策划、章节闭环、文风与文学优化、长期记忆、自主进化、集成验收。
 
 - 至少两个隔离项目；连续真实创作至少 20 章（约 4–8 万字）；千章模拟记录及至少两个模拟分卷；跨章伏笔、检索原文、场景/章节恢复。
-- 对比直接生成与完整流程、无文风与有文风、自审与独立审稿、原稿与修订稿、旧能力与进化能力。采用同模型/任务和可比输入、多样本盲评；阈值留 D18。
+- 对比直接生成与完整流程、无文风与有文风、自审与独立审稿、原稿与修订稿、旧能力与进化能力。采用同模型/任务和可比输入、多样本盲评；阈值留 D06。
 - 正向和反向工程测试：权限拒绝、跨项目隔离、并行审稿无正式写入、异常恢复、重复提交幂等、预算暂停、候选拒绝和能力回滚。
 - 短篇完整生命周期验收（D03 后续提出）；千章模拟仅证明规模与检索，不证明百万字实际文学质量。
 
