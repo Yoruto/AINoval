@@ -1,6 +1,6 @@
 # AINoval — 设计基线与讨论进度
 
-AINoval（NovelStudio）是面向中文小说的 AI 协作工作室，仅以 Google Antigravity 为目标平台。2026-12-01 作者确认压缩路线，并确认 D03-10 B、D04 B。本文为设计索引，不代表实现结果。
+AINoval（NovelStudio）是面向中文小说的 AI 协作工作室，仅以 Google Antigravity 为目标平台。2026-12-01 作者确认压缩路线，并确认 D03-10 B、D04 B、D05 B。本文为设计索引，不代表实现结果。
 
 | 模块 | 文档 | 状态 |
 |---|---|---|
@@ -8,8 +8,8 @@ AINoval（NovelStudio）是面向中文小说的 AI 协作工作室，仅以 Goo
 | D02 作者权限与决策机制 | [D02_GOVERNANCE.md](D02_GOVERNANCE.md) | FROZEN |
 | D03 小说项目生命周期 | [D03_LIFECYCLE.md](D03_LIFECYCLE.md) | FROZEN |
 | D04 Agents 与 Skills | [D04_AGENTS_AND_SKILLS.md](D04_AGENTS_AND_SKILLS.md) | FROZEN |
-| D05 核心创作 Workflow | 待设计 | NEXT |
-| D06 Antigravity 工程实现 | 待设计 | PLANNED |
+| D05 核心创作 Workflow | [D05_CORE_WORKFLOWS.md](D05_CORE_WORKFLOWS.md) | FROZEN |
+| D06 Antigravity 工程实现 | 待设计 | NEXT |
 
 ## 路线迁移
 
@@ -36,4 +36,5 @@ D05 覆盖从创意、设定、剧情规划到章节生产、独立审稿、定�
 - D04 B 为九类岗位、十五个初始 Skills、独立审稿与受控自主进化。文学方法优先 Skills，普通实现采用合理默认；不自研通用编排框架。
 - 工程可简化，不能降低 D01–D03 治理、质量、项目隔离、可信提交和独立评价门禁。原生能力、权限及实际数据协议待 D06 验证。
 - 真实创作尽早启动；单章、三章到完整验收逐步推进。既有二十章、短篇完整生命周期、千章模拟等验收目标保留；目前尚未执行。
-- 当前讨论点：D05 整体方案；确认后整理入库，再进行 D06。
+- D05 B 为目标驱动与六个标准业务 Workflow，章节契约、场景创作、独立审核、原子归档及进化闭环。
+- 当前讨论点：D06 整体工程方案；确认后整理入库并进入 V0.1 开发。
