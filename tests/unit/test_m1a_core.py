@@ -11,6 +11,7 @@ from ainoval.cli import main
 from ainoval.context import build_role_context, prepare_chapter_contract
 from ainoval.project import ProjectError, get_project_status, init_project
 from ainoval.validation import check_manuscript_file
+from ainoval.zhuque import detect_zhuque_file, prepare_text_for_detection, resolve_api_key
 
 
 def test_project_init_and_duplicate_rejected(tmp_path: Path) -> None:
@@ -81,3 +82,37 @@ def test_cli_doctor_and_project_commands(tmp_path: Path, capsys: pytest.CaptureF
     assert rc2 == 0
     rc3 = main(["--root", str(tmp_path), "project", "init", "novel-a", "--title", "重复"])
     assert rc3 == 2
+
+
+def test_zhuque_client_mocked_and_heading_stripped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    key_file = tmp_path / "key.txt"
+    key_file.write_text("朱雀ai：sk-mock-test-123456\n", encoding="utf-8")
+    assert resolve_api_key(key_file) == "sk-mock-test-123456"
+
+    sample = tmp_path / "ch.md"
+    sample.write_text("# 第一章 标题\n\n" + "这是一段用于单元测试的中文正文样本。" * 10, encoding="utf-8")
+    assert not prepare_text_for_detection(sample.read_text(encoding="utf-8")).startswith("#")
+
+    class _FakeResp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self) -> bytes:
+            return json.dumps(
+                {
+                    "status": "success",
+                    "softmax_confidence": 0.42,
+                    "labels_ratio": {"0": 0.8, "1": 0.0, "2": 0.2},
+                    "segment_labels": [{"text": "测试片段", "label": 0, "conf": 0.35}],
+                }
+            ).encode("utf-8")
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=30: _FakeResp())
+    res = detect_zhuque_file(sample, key_file=key_file)
+    assert res["advisory_only"] is True
+    assert res["human_ratio"] == 0.8
+    assert res["ai_ratio"] == 0.0
+    assert res["segments"][0]["label"] == "human"

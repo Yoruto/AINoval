@@ -13,6 +13,7 @@ from ainoval import __version__
 from ainoval.context import build_role_context, prepare_chapter_contract
 from ainoval.project import ProjectError, get_project_status, init_project
 from ainoval.validation import check_manuscript_file
+from ainoval.zhuque import ZhuqueError, detect_zhuque_file
 
 
 def _print_json(data: object) -> None:
@@ -78,9 +79,31 @@ def cmd_chapter_prepare(args: argparse.Namespace) -> int:
 
 
 def cmd_chapter_check(args: argparse.Namespace) -> int:
-    res = check_manuscript_file(Path(args.file).resolve(), min_chars=args.min_chars)
+    target = Path(args.file).resolve()
+    res = check_manuscript_file(target, min_chars=args.min_chars)
+    if args.zhuque:
+        kf = Path(args.key_file).resolve() if args.key_file else None
+        res["zhuque_advisory"] = detect_zhuque_file(
+            target,
+            key_file=kf,
+            is_merge=not args.no_merge,
+            strip_heading=not args.keep_heading,
+        )
     _print_json(res)
     return 0 if res["passed"] else 2
+
+
+def cmd_chapter_zhuque(args: argparse.Namespace) -> int:
+    target = Path(args.file).resolve()
+    kf = Path(args.key_file).resolve() if args.key_file else None
+    res = detect_zhuque_file(
+        target,
+        key_file=kf,
+        is_merge=not args.no_merge,
+        strip_heading=not args.keep_heading,
+    )
+    _print_json(res)
+    return 0
 
 
 def cmd_context_build(args: argparse.Namespace) -> int:
@@ -130,7 +153,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_chk = chap_sub.add_parser("check", help="Run deterministic manuscript checks")
     p_chk.add_argument("file")
     p_chk.add_argument("--min-chars", type=int, default=1200)
+    p_chk.add_argument("--zhuque", action="store_true", help="Include optional Tencent Zhuque advisory check")
+    p_chk.add_argument("--key-file", default=None, help="Optional local file containing Zhuque sk-... key")
+    p_chk.add_argument("--no-merge", action="store_true", help="Disable paragraph merging in Zhuque API")
+    p_chk.add_argument("--keep-heading", action="store_true", help="Keep leading Markdown '#' heading")
     p_chk.set_defaults(func=cmd_chapter_check)
+
+    p_zq = chap_sub.add_parser("zhuque", help="Run optional Tencent Zhuque advisory text check")
+    p_zq.add_argument("file")
+    p_zq.add_argument("--key-file", default=None, help="Optional local file containing Zhuque sk-... key")
+    p_zq.add_argument("--no-merge", action="store_true", help="Disable paragraph merging in Zhuque API")
+    p_zq.add_argument("--keep-heading", action="store_true", help="Keep leading Markdown '#' heading")
+    p_zq.set_defaults(func=cmd_chapter_zhuque)
 
     p_ctx = sub.add_parser("context", help="Role-scoped context assembly")
     ctx_sub = p_ctx.add_subparsers(dest="action", required=True)
@@ -153,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except ProjectError as exc:
+    except (ProjectError, ZhuqueError) as exc:
         _print_json({"error": str(exc)})
         return 2
 
