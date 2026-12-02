@@ -1,7 +1,7 @@
 # D06 — Antigravity 工程实现
 
-状态：**FROZEN（作者确认方案 B、M0–M6 开发计划与验收方案）**
-日期：2026-12-01
+状态：**FROZEN（作者确认方案 B、2026-12-02 D06-F01～F04 裁决、M0–M6 开发计划与验收方案）**
+日期：2026-12-01（2026-12-02 增补 D06-F01～F04）
 依赖：[D01](D01_PROJECT_PRINCIPLES.md)、[D02](D02_GOVERNANCE.md)、[D03](D03_LIFECYCLE.md)、[D04](D04_AGENTS_AND_SKILLS.md)、[D05](D05_CORE_WORKFLOWS.md)
 执行入口：[V0.1 开发计划](../development/V0.1_DEVELOPMENT_PLAN.md)
 设计收尾：[最终一致性审核](FINAL_DESIGN_REVIEW.md)
@@ -30,12 +30,12 @@
 | 架构 | B：Antigravity 原生工作区 + 轻量确定性工具 |
 | AI 运行 | Google Antigravity 独占；原生 Agent、Skills、Subagents、Dynamic Workflows |
 | 业务能力 | D04 九种岗位、十五个初始 Skills；D05 六种业务 Workflow |
-| 数据 | 文件优先、关键契约结构化、项目独立工作区与资源锁 |
+| 数据 | 文件优先、治理代号防腐层（Agent 极简语义 Schema → CLI 自动推导）、项目命名空间隔离与资源锁 |
 | 工具 | Python 3.12 CLI；不自行调用模型或实现 Agent 编排器 |
 | 正式提交 | 不可变版本快照、原子 HEAD、单写入与版本栅栏 |
-| 权限 | 原生权限与真实受保护提交门禁；不足则可信人工提交、禁用相关自动发布 |
-| 自主进化 | 隔离候选、独立验证、授权发布、边界激活、回滚 |
-| 开发 | M0–M6 纵向切片，M1 后尽早真实创作 |
+| 权限 | D06-F01 受信任工作区防误操作模型：岗位 `tools` 裁剪（盲审 `tools: []`）+ Hooks 防呆护栏 + Python CLI 确定性门禁 |
+| 自主进化 | 候选/发布目录隔离、独立验证、授权发布、边界激活、回滚 |
+| 开发 | M0–M6 纵向切片，M1 拆分为 M1a（首章文学闭环）+ M1b（事务底座加固），尽早真实创作 |
 | 验收 | 确定性测试、独立文学对照、连续长篇/短篇及规模模拟 |
 
 四层职责：Antigravity UI/会话 → AI 创作层（Agents、Skills、Rules、Workflow）→ Python 确定性工具 → 文件资产。Python 不判断文学优劣，Agent 不取代确定性校验。

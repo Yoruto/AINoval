@@ -12,16 +12,16 @@
 
 | 原生能力 | 用法及验证边界 |
 |---|---|
-| AGENTS.md / Rules | 总编辑入口、受保护治理指引、项目识别；验证发现优先级、根目录及作用域 |
-| Custom Agents / Subagents | D04 九类岗位，独立任务会话，实际工具限制与模型继承待验证 |
-| Skills | D04 十五个包，SKILL.md + references/examples，渐进加载及可用命令入口 |
-| Dynamic Workflows | 高频依赖与并行，验证 agent/parallel/结构化输出、错误取消与重跑 |
-| Hooks | 候选 SessionStart、PreToolUse、PostToolUse、Stop：识别、拦截、审计、检查点；以实测名称为准 |
-| Permissions / Sandbox | 限制读写、终端、网络及工具调用；实际平台/OS能力必须实测 |
+| AGENTS.md / Rules | 总编辑入口、受保护治理指引、项目识别；注意单文件 24 KB 上限、20k tokens 预算及根目录 `AGENTS.md` 无 frontmatter 约束 |
+| Custom Agents / Subagents | D04 九类岗位，`.agents/agents/*.md` 配置 `subagent/mainAgent/tools`（模型在调用时动态传入）；盲审读者配置 `tools: []` |
+| Skills | D04 十五个包，SKILL.md + references/examples，渐进加载及 `.agents/skills.json` 路径管理 |
+| Dynamic Workflows | 无交互子阶段编排（`run_workflow`），核验 Windows `python3`、禁导本地模块、`parallel` 异常捕获与独立结果落盘 |
+| Hooks | `.agents/hooks.json`（SessionStart、PreToolUse、PostToolUse、Stop，camelCase JSON，Windows 下 `cmd /c` 跨平台命令执行）：防呆拦截与审计 |
+| Workspace Trust | 按 D06-F01 完全信任整个工作区顺畅运行；利用岗位 `tools` 划分、Hooks 防呆护栏与 CLI 门禁保障职责边界 |
 | Artifacts | 章纲、审核报告、实验和交付展示；正式权威仍在持久化资产 |
 | /learn | 辅助研究会话经验提炼；不得直接绕过 EP 验证和发布门禁 |
 
-AGENTS.md 保持短小，指向现有 Skills 和正式业务约束；文学方法不塞入全局 Rules。候选岗位定义示例可使用 name、description、mainAgent、subagent、model、tools、commandExecutionPolicy 等字段，但字段、值、工具名须 M0 核对；默认 model inherit。Critic 限制为任务上下文读取、不得改正文；独立报告由可信调度/接收方记录。所有原生配置按安装版本提供最小运行样例。
+AGENTS.md 保持短小，指向现有 Skills 和正式业务约束；文学方法不塞入全局 Rules。岗位定义使用原生支持的 `name`、`description`、`mainAgent`、`subagent`、`tools` 字段；模型层级在 `invoke_subagent` 或 `run_workflow` 调用时传入（默认 `inherit`，轻量核对可实测 `flash`）。普通 Critic 配置只读工具集、不得改正文；盲审读者（`reader-review`）按 D06-F02 配置 `tools: []`（无文件读取工具），仅接收组装注入的目标阅读正文。所有原生配置按安装版本在 M0 提供最小运行样例。
 
-动态审稿输入是同一正文哈希的分视角上下文，调用独立 critic 实例并收集结构化报告。S/A 五视角，B/C 可合并 Canon/剧情且保留人物、文学、读者独立视角。每份完成结果单独持久化，失败时仅重跑缺失/失效项；未验证的调度结果不得成为正式报告。若动态脚本不可用，优先原生 Subagent 顺序调度保持独立性，不自研通用引擎；未满足的并行或结构化能力如实记录。Hooks 是辅助防线，不是提交授权来源；无 Hook 仍须通过正式门禁。禁止全局 Turbo 作为解决权限问题的默认方法。
+动态审稿输入是同一正文哈希的分视角上下文，调用独立 critic 实例并收集结构化报告。S/A 五视角，B/C 可合并 Canon/剧情且保留人物、文学、读者独立视角。鉴于原生 `parallel()` 为任一失败即取消其余分支，且 `run_workflow` 内不可发起用户交互或直接 `import` 本地包（M0-04 实测当前客户端未开放 `call_tool`，但工作流内置 Python 3.13 进程可直接通过 `subprocess` 调用 Python 3.12 `ainoval` CLI 并读写文件），工作流拆分为无交互微工作流（如并行审稿、对照评估），单分支内部先捕获异常并持久化已完成结果，失败时仅重跑缺失/失效项。Hooks 作为防误操作护栏阻止通用写工具直接覆写正式快照目录（需新会话加载生效），无 Hook 时仍由 CLI 门禁把关。允许完全信任工作区以保证连续创作流畅度。
 

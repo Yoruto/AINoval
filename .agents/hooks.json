@@ -1,0 +1,16 @@
+{
+  "ainoval-protected-write-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3.12 ../scripts/m0_guard_hook.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # V0.1 开发导航
 
-状态：**APPROVED PLAN / NOT STARTED**。当前入口 M0-01。各里程碑保留原任务 ID、退出条件与验收要求。[总计划](V0.1_DEVELOPMENT_PLAN.md) 规定执行规则和交付模板；[测试矩阵](milestones/TEST_MATRIX.md) 贯穿各阶段。
+状态：**IN PROGRESS（M0 启动）**。当前执行 M0。各里程碑保留原任务 ID、退出条件与验收要求（已同步 2026-12-02 D06-F01～F04 裁决）。[总计划](V0.1_DEVELOPMENT_PLAN.md) 规定执行规则和交付模板；[测试矩阵](milestones/TEST_MATRIX.md) 贯穿各阶段。
 
 下表为阅读顺序建议，不新增任务或改变依赖。
 

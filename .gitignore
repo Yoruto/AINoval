@@ -1,0 +1,44 @@
+# Private novel projects, manuscripts, references & local authoritative stores (NEVER commit)
+novels/
+AINovalProjects/
+AINovalLocal/
+.ainoval/
+capabilities/candidates/
+capabilities/evaluations/
+runtime/
+exports/
+backups/
+
+# Temporary M0/test scratch & local probes
+.scratch/
+tmp/
+
+# Python virtual environments, caches & build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+
+# Derived rebuildable SQLite indexes & lock/lease files
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.lock
+
+# OS, IDE & local secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
