@@ -56,10 +56,17 @@ def test_manuscript_check_signals_and_hard_errors(tmp_path: Path) -> None:
     assert len(res_bad["hard_errors"]) == 2
 
     good_file = tmp_path / "good.md"
-    good_file.write_text("青石板上的雨水顺着屋檐滴落。" * 30 + "\n\n嘴角勾起一抹冷笑。", encoding="utf-8")
+    good_file.write_text("青石板上的雨水顺着屋檐滴落。" * 30 + "\n\n嘴角勾起一抹冷笑。紧接着他骤然转身。", encoding="utf-8")
     res_ok = check_manuscript_file(good_file, min_chars=100)
     assert res_ok["passed"]
     assert res_ok["cliche_signals"]["嘴角勾起一抹"] == 1
+    assert res_ok["rhythm_signals"]["ai_transition_total"] == 2
+
+
+def test_project_init_includes_voice_dna_template(tmp_path: Path) -> None:
+    init_project(tmp_path, "voice-001", title="风格锚点测试")
+    guide = (tmp_path / "novels" / "voice-001" / "style" / "guide.md").read_text(encoding="utf-8")
+    assert "Voice DNA" in guide
 
 
 def test_cli_doctor_and_project_commands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

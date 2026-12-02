@@ -299,12 +299,16 @@ reviser_schema = {
 }
 
 rev_res = await agent(
-    f"你是 AINoval 定向修订师（reviser）。请仅针对以下裁决采纳的审稿问题，对正文 v1 执行最小必要手术修订（保留所有优秀段落与整体文风，严禁引入新 AI 腔），返回完整修订后正文 revised_markdown 与逐条修改说明 patch_notes。\n\n"
+    f"你是 AINoval 定向修订师（reviser）。请按修订规范执行双通道修订：\n"
+    f"1) 精准修复以下裁决采纳的审稿问题；\n"
+    f"2) 对文中仍偏精装书面、逐帧动作过密或 AI 过渡词集中的段落执行“带事实锁的白描脱水”（严禁改变任何剧情事实、数字与伏笔），对齐项目 Voice DNA。\n"
+    f"返回完整修订后正文 revised_markdown 与逐条修改说明 patch_notes。\n\n"
     f"【修订规范】\n{revision_skill}\n\n"
+    f"【项目文风与 Voice DNA】\n{novelist_ctx['style_guide']}\n\n"
     f"【采纳问题清单】\n{json.dumps(selected_issues, ensure_ascii=False, indent=2)}\n\n"
     f"【原稿 v1】\n{v1_md}",
     schema=reviser_schema,
-    role="Reviser (Targeted PATCH)",
+    role="Reviser (PATCH + Plainspoken De-AI)",
     model="inherit",
 )
 
