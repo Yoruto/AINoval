@@ -62,6 +62,10 @@ def test_manuscript_check_signals_and_hard_errors(tmp_path: Path) -> None:
     assert res_ok["passed"]
     assert res_ok["cliche_signals"]["嘴角勾起一抹"] == 1
     assert res_ok["rhythm_signals"]["ai_transition_total"] == 2
+    assert "clause_len_cv" in res_ok["rhythm_signals"]
+    assert "micro_action_per_10k" in res_ok["rhythm_signals"]
+    assert "action_idiom_per_10k" in res_ok["rhythm_signals"]
+    assert "zhe_aspect_per_10k" in res_ok["rhythm_signals"]
 
 
 def test_project_init_includes_voice_dna_template(tmp_path: Path) -> None:
@@ -116,3 +120,55 @@ def test_zhuque_client_mocked_and_heading_stripped(tmp_path: Path, monkeypatch: 
     assert res["human_ratio"] == 0.8
     assert res["ai_ratio"] == 0.0
     assert res["segments"][0]["label"] == "human"
+
+
+def test_structure_ledger_and_low_res_chapter_contract(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    init_project(tmp_path, "struct-001", title="结构轮换测试")
+    ledger_path = tmp_path / "novels" / "struct-001" / "design" / "outlines" / "structure_ledger.yaml"
+    assert ledger_path.exists()
+    ledger_text = ledger_path.read_text(encoding="utf-8")
+    assert "cooldown_window_chapters: 5" in ledger_text
+
+    res = prepare_chapter_contract(
+        tmp_path,
+        "struct-001",
+        "CH-0001",
+        archetype="slow_burn_setup",
+        arc_position="setup",
+        scene_count=2,
+    )
+    contract = res["contract"]
+    assert contract["chapter_archetype"] == "slow_burn_setup"
+    assert contract["arc_position"] == "setup"
+    assert contract["structure_budget"]["slack_ratio_target"] == "20%-30%"
+    assert "slack_zone" in contract["scenes"][0]
+    assert "core_anchors" in contract["scenes"][0]
+
+    with pytest.raises(ProjectError, match="Invalid archetype"):
+        prepare_chapter_contract(tmp_path, "struct-001", "CH-0002", archetype="invalid_mode")
+
+    arch_ctx = build_role_context(tmp_path, "struct-001", "CH-0001", role="story-architect")
+    critic_ctx = build_role_context(tmp_path, "struct-001", "CH-0001", role="critic")
+    blind_ctx = build_role_context(tmp_path, "struct-001", "CH-0001", role="reader-review")
+    assert "structure_ledger" in arch_ctx
+    assert "structure_ledger" in critic_ctx
+    assert "structure_ledger" not in blind_ctx
+
+    rc = main(
+        [
+            "--root",
+            str(tmp_path),
+            "chapter",
+            "prepare",
+            "struct-001",
+            "CH-0002",
+            "--archetype",
+            "dialogue_misdirection",
+            "--arc-position",
+            "build",
+        ]
+    )
+    assert rc == 0
+    cli_out = json.loads(capsys.readouterr().out)
+    assert cli_out["contract"]["chapter_archetype"] == "dialogue_misdirection"
+    assert cli_out["contract"]["arc_position"] == "build"

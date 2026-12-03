@@ -56,14 +56,39 @@ outline_schema = {
     "type": "object",
     "properties": {
         "chapter_title": {"type": "string"},
+        "chapter_archetype": {
+            "type": "string",
+            "enum": [
+                "slow_burn_setup",
+                "dialogue_misdirection",
+                "episodic_wander",
+                "crosscut_escalation",
+                "payoff_burst",
+            ],
+        },
+        "arc_position": {
+            "type": "string",
+            "enum": ["setup", "build", "turn", "payoff", "cooldown"],
+        },
         "expectation_ledger": {
             "type": "object",
             "properties": {
+                "arc_thread": {"type": "string"},
                 "entering_hook": {"type": "string"},
                 "chapter_payoff": {"type": "string"},
-                "ending_cliffhanger": {"type": "string"},
+                "ending_state": {"type": "string"},
             },
-            "required": ["entering_hook", "chapter_payoff", "ending_cliffhanger"],
+            "required": ["arc_thread", "entering_hook", "chapter_payoff", "ending_state"],
+        },
+        "structural_fingerprint": {
+            "type": "object",
+            "properties": {
+                "opening_pattern": {"type": "string"},
+                "conflict_engine": {"type": "string"},
+                "ending_cut": {"type": "string"},
+                "voice_devices": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["opening_pattern", "conflict_engine", "ending_cut", "voice_devices"],
         },
         "scenes": {
             "type": "array",
@@ -73,20 +98,39 @@ outline_schema = {
                     "scene_id": {"type": "string"},
                     "location_time": {"type": "string"},
                     "pov": {"type": "string"},
-                    "goal": {"type": "string"},
-                    "resistance": {"type": "string"},
-                    "turn_and_exit": {"type": "string"},
+                    "intensity_level": {"type": "string", "enum": ["low", "medium", "high"]},
+                    "entry_state": {"type": "string"},
+                    "core_anchors": {"type": "array", "items": {"type": "string"}},
+                    "slack_zone": {"type": "string"},
+                    "exit_shift": {"type": "string"},
                     "target_chars": {"type": "integer"},
                 },
-                "required": ["scene_id", "location_time", "pov", "goal", "resistance", "turn_and_exit", "target_chars"],
+                "required": [
+                    "scene_id",
+                    "location_time",
+                    "pov",
+                    "intensity_level",
+                    "entry_state",
+                    "core_anchors",
+                    "slack_zone",
+                    "exit_shift",
+                    "target_chars",
+                ],
             },
         },
     },
-    "required": ["chapter_title", "expectation_ledger", "scenes"],
+    "required": [
+        "chapter_title",
+        "chapter_archetype",
+        "arc_position",
+        "expectation_ledger",
+        "structural_fingerprint",
+        "scenes",
+    ],
 }
 
 outline = await agent(
-    f"你是 AINoval 故事策划（story-architect）。请严格按以下方法与项目资料，为 {chapter_id} 设计恰好 2 个连贯饱满的大场景细纲（总目标约 2600-3200 中文字），并调用 finish 返回 JSON。\n\n"
+    f"你是 AINoval 故事策划（story-architect）。请严格按以下低分辨率弹性细纲方法与项目资料（含 structure_ledger 冷却表），为 {chapter_id} 设计 1-2 个连贯大场景的弹性细纲（总目标约 2600-3200 中文字，每场仅定 1-2 个核心锚点并显式留出 20%-30% 无任务留白带，避免逐帧 Beat 填表与单章强行闭环），调用 finish 返回 JSON。\n\n"
     f"【Skill 方法】\n{planning_skill}\n\n"
     f"【项目上下文】\n{json.dumps(arch_ctx, ensure_ascii=False, indent=2)}",
     schema=outline_schema,
@@ -96,20 +140,36 @@ outline = await agent(
 (outlines_dir / f"{chapter_id}_outline.json").write_text(
     json.dumps(outline, ensure_ascii=False, indent=2), encoding="utf-8"
 )
-log(f"Outline created: {outline['chapter_title']} ({len(outline['scenes'])} scenes)")
+log(
+    f"Outline created: {outline['chapter_title']} "
+    f"[{outline['chapter_archetype']}/{outline['arc_position']}] ({len(outline['scenes'])} scenes)"
+)
 
 outline_review_schema = {
     "type": "object",
     "properties": {
         "approved": {"type": "boolean"},
         "causality_ok": {"type": "boolean"},
+        "low_resolution_ok": {"type": "boolean"},
+        "slack_zone_ok": {"type": "boolean"},
+        "structural_diversity_ok": {"type": "boolean"},
+        "no_forced_closure_ok": {"type": "boolean"},
         "notes": {"type": "string"},
     },
-    "required": ["approved", "causality_ok", "notes"],
+    "required": [
+        "approved",
+        "causality_ok",
+        "low_resolution_ok",
+        "slack_zone_ok",
+        "structural_diversity_ok",
+        "no_forced_closure_ok",
+        "notes",
+    ],
 }
 outline_review = await agent(
-    f"你是总编辑细纲审核员。请核查以下 {chapter_id} 细纲的因果链条、冲突摩擦与章末钩子是否扎实可执行，调用 finish 返回 JSON：\n"
-    f"{json.dumps(outline, ensure_ascii=False, indent=2)}",
+    f"你是总编辑细纲审核员。请核查以下 {chapter_id} 细纲的因果链条、低分辨率弹性（未切碎成逐帧 Beat 填表）、20%-30% 无任务留白带、与近 5 章结构冷却表（structure_ledger）的差异度，以及是否存在单章强行闭环/卡点投喂，调用 finish 返回 JSON：\n"
+    f"【结构冷却表】\n{arch_ctx.get('structure_ledger', '（暂无历史记录）')}\n\n"
+    f"【待审细纲】\n{json.dumps(outline, ensure_ascii=False, indent=2)}",
     schema=outline_review_schema,
     role="Chief Editor (Outline Gate)",
     model="flash",
@@ -144,8 +204,9 @@ prev_state = "开篇初始状态"
 
 for idx, sc in enumerate(outline["scenes"], start=1):
     prompt = (
-        f"你是 AINoval 主笔（novelist）。请创作《{outline['chapter_title']}》的第 {idx} 场正文（目标约 {sc['target_chars']} 中文字，不少于 1100 中文字）。\n"
+        f"你是 AINoval 主笔（novelist）。请创作《{outline['chapter_title']}》的第 {idx} 场正文（章型：{outline['chapter_archetype']}，目标约 {sc['target_chars']} 中文字，不少于 1100 中文字）。\n"
         f"严格要求：\n"
+        f"- 落实本场 entry_state 与 core_anchors，并真实保留 slack_zone 中的松弛闲笔与生活毛边，不要把每个细节都写成高压伏笔。\n"
         f"- 动作、感官、潜台词对白驱动，严禁任何总结升华式结尾或“嘴角勾起一抹/眼中闪过一丝”等 AI 套话。\n"
         f"- 仅输出纯小说正文到 scene_text（不要输出场景标题、序号或解释说明）。\n\n"
         f"【写作技法】\n{writing_skill}\n\n"

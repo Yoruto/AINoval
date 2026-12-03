@@ -1,0 +1,35 @@
+genre_pack_id: wasteland_pragmatic_progression
+name: 末世废土 / 硬核供需争霸流
+schema_version: 0.1.0
+status: distilled
+inspired_by_profiles:
+  - ref-feitu-jueqi
+recommended_skills:
+  - chapter-planning
+  - scene-writing
+  - manuscript-review
+  - manuscript-revision
+knowledge_cards:
+  - CARD-001
+  - CARD-002
+  - CARD-005
+target_rhythm_profile:
+  chapter_zh_range: [1900, 2800]
+  paragraph_zh_mean_range: [32, 58]
+  paragraph_cv_min: 0.58
+  short_paragraph_le20_ratio_range: [0.16, 0.32]
+  sentence_zh_mean_range: [20, 32]
+  sentence_cv_min: 0.60
+  short_sentence_le10_ratio_range: [0.15, 0.28]
+  dialogue_para_ratio_range: [0.30, 0.50]
+  bare_dialogue_among_dialogue_min: 0.25
+  ai_transition_per_10k_max: 4.0
+  ai_cliche_per_10k_max: 0.5
+style_rules:
+  - 靠具体供需剪刀差与资源变现链推进剧情，主角每步行动须有明确的实用主义算计。
+  - 战斗与反杀极度简练，靠战术配合与路人冷硬世态细节立住残酷规则，不写反派多余内心戏。
+  - 询价、谈判与盘点库存优先用 4-8 轮快节奏裸对白直接交代世界观经济法则。
+guardrails:
+  - 虽然参考作品节奏短平快，但创作仍须遵守 CARD-001 保留段落与句长变化（避免退化成 CV < 0.55 的机械均质流水账）。
+  - 防止工具人化过重，关键伙伴之间需保留一两笔冷幽默或具体利益分歧。
+  - 严禁将参考作品任何世界观专有名词、角色姓名或设定写入当前项目 Canon。

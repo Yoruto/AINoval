@@ -1,0 +1,99 @@
+schema_version: 0.1.0
+status: calibrated-v1
+source: Step 1 full-corpus scan (5,067 chapters / 15.45M Chinese chars)
+note: Pure aggregate statistical baselines (no copyrighted prose excerpts). Signals assist literary review and A/B evaluation; never optimize blindly for single thresholds.
+
+universal_de_ai_redlines:
+  ai_cliche_per_10k_max: 0.5
+  ai_transition_per_10k_alert_threshold: 15.0
+  min_paragraph_cv_for_dynamic_prose: 0.65
+  min_sentence_cv_for_dynamic_prose: 0.65
+  min_bare_dialogue_ratio: 0.12
+
+genre_baselines:
+  urban_fantasy_banter:
+    calibrated_from: ref-tianqi-yubao
+    paragraph_zh_mean: 25.6
+    paragraph_cv: 0.75
+    short_para_le20_ratio: 0.502
+    sentence_zh_mean: 22.9
+    sentence_cv: 0.75
+    short_sent_le10_ratio: 0.291
+    dialogue_para_ratio: 0.254
+    bare_dialogue_among_dialogue_ratio: 0.514
+    colloquial_particles_per_10k: 50.3
+    ai_transition_per_10k: 9.59
+    ai_cliche_per_10k: 0.01
+
+  cinematic_ensemble_drama:
+    calibrated_from: ref-longzu-1-3
+    paragraph_zh_mean: 59.8
+    paragraph_cv: 0.89
+    short_para_le20_ratio: 0.218
+    sentence_zh_mean: 26.8
+    sentence_cv: 0.78
+    short_sent_le10_ratio: 0.246
+    dialogue_para_ratio: 0.605
+    bare_dialogue_among_dialogue_ratio: 0.164
+    chapters_with_3plus_bare_dialogue_ratio: 0.846
+    colloquial_particles_per_10k: 35.5
+    ai_transition_per_10k: 1.01
+    ai_cliche_per_10k: 0.03
+
+  eldritch_mystery_slowburn:
+    calibrated_from: ref-shenhai-yujin
+    paragraph_zh_mean: 47.9
+    paragraph_cv: 0.70
+    short_para_le20_ratio: 0.227
+    sentence_zh_mean: 37.8
+    sentence_cv: 0.74
+    short_sent_le10_ratio: 0.149
+    dialogue_para_ratio: 0.534
+    bare_dialogue_among_dialogue_ratio: 0.159
+    colloquial_particles_per_10k: 20.1
+    ai_transition_per_10k: 7.13
+    ai_cliche_per_10k: 0.00
+
+  wasteland_pragmatic_progression:
+    calibrated_from: ref-feitu-jueqi
+    paragraph_zh_mean: 53.0
+    paragraph_cv: 0.43
+    short_para_le20_ratio: 0.138
+    sentence_zh_mean: 26.3
+    sentence_cv: 0.55
+    short_sent_le10_ratio: 0.137
+    dialogue_para_ratio: 0.370
+    bare_dialogue_among_dialogue_ratio: 0.256
+    chapters_with_3plus_bare_dialogue_ratio: 0.430
+    colloquial_particles_per_10k: 43.7
+    ai_transition_per_10k: 1.07
+    ai_cliche_per_10k: 0.01
+
+  epic_ensemble_warfare:
+    calibrated_from: ref-yongbing-tianxia
+    paragraph_zh_mean: 71.3
+    paragraph_cv: 0.73
+    short_para_le20_ratio: 0.133
+    sentence_zh_mean: 39.2
+    sentence_cv: 0.77
+    short_sent_le10_ratio: 0.146
+    dialogue_para_ratio: 0.346
+    bare_dialogue_among_dialogue_ratio: 0.113
+    colloquial_particles_per_10k: 31.3
+    ai_transition_per_10k: 1.83
+    ai_cliche_per_10k: 0.00
+
+ab_blind_review_rubric:
+  criteria:
+    - id: Q06_language_craft
+      weight: 0.25
+      focus: 动词准度、定语节制、口语毛边、无播音腔/说明书腔
+    - id: Q07_anti_ai_naturalness
+      weight: 0.25
+      focus: 句段长度起伏、裸对白比例、过渡词节制、无机械总结升华
+    - id: Q09_hook_and_readability
+      weight: 0.25
+      focus: 开篇抓人度、信息差张力、读起来顺不顺口
+    - id: Q10_emotional_contrast
+      weight: 0.25
+      focus: 人物私心体温、冷热反差、克制动作承载情绪而非直白抒情

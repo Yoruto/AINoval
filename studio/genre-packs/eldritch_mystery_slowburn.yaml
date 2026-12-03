@@ -1,0 +1,34 @@
+genre_pack_id: eldritch_mystery_slowburn
+name: 克系诡异 / 信息差悬疑流
+schema_version: 0.1.0
+status: distilled
+inspired_by_profiles:
+  - ref-shenhai-yujin
+recommended_skills:
+  - chapter-planning
+  - scene-writing
+  - manuscript-review
+  - manuscript-revision
+knowledge_cards:
+  - CARD-001
+  - CARD-002
+  - CARD-004
+target_rhythm_profile:
+  chapter_zh_range: [2400, 3400]
+  paragraph_zh_mean_range: [35, 58]
+  paragraph_cv_min: 0.65
+  short_paragraph_le20_ratio_range: [0.18, 0.30]
+  sentence_zh_mean_range: [26, 42]
+  sentence_cv_min: 0.68
+  short_sentence_le10_ratio_range: [0.12, 0.24]
+  dialogue_para_ratio_range: [0.38, 0.58]
+  bare_dialogue_among_dialogue_min: 0.14
+  ai_transition_per_10k_max: 10.0
+  ai_cliche_per_10k_max: 0.5
+style_rules:
+  - 以物理死局与理工式常识验证切入超自然事件，用具体异常现象替代空洞恐怖形容词。
+  - 利用“正常人思路 vs 异常造物日常化/低智反差”制造认知错位喜剧与细思极恐的后劲。
+  - 每次揭示只给一层可验证规律，同时抛出更大信息差悬念，严禁全知旁白一次科普完整设定。
+guardrails:
+  - 克制脑内长段重复推演，保留 2-12 字极短顿挫句（如实验结果/身份确认瞬间），防止文气拖沓。
+  - 严禁将参考作品任何世界观专有名词、角色姓名或设定写入当前项目 Canon。

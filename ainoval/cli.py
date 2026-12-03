@@ -73,6 +73,8 @@ def cmd_chapter_prepare(args: argparse.Namespace) -> int:
         tier=args.tier,
         goal=args.goal,
         scene_count=args.scenes,
+        archetype=args.archetype,
+        arc_position=args.arc_position,
     )
     _print_json(res)
     return 0
@@ -148,6 +150,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_prep.add_argument("--tier", default="A")
     p_prep.add_argument("--goal", default="")
     p_prep.add_argument("--scenes", type=int, default=2)
+    p_prep.add_argument("--archetype", default="auto", help="Volume chapter archetype for structural rotation")
+    p_prep.add_argument("--arc-position", default="setup", help="Position within 3-5 chapter mini-arc")
     p_prep.set_defaults(func=cmd_chapter_prepare)
 
     p_chk = chap_sub.add_parser("check", help="Run deterministic manuscript checks")

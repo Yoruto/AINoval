@@ -151,6 +151,19 @@ def init_project(
         "（此处放入您最偏好的目标语感片段）\n",
         encoding="utf-8",
     )
+    structure_ledger = {
+        "cooldown_window_chapters": 5,
+        "rules": {
+            "no_consecutive_archetype": True,
+            "cooldown_fields": ["opening_pattern", "conflict_engine", "ending_cut", "voice_devices"],
+            "default_slack_ratio_target": "20%-30%",
+        },
+        "recent_chapters": [],
+    }
+    (pdir / "design" / "outlines" / "structure_ledger.yaml").write_text(
+        yaml.safe_dump(structure_ledger, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
 
     return {"project_id": pid, "path": str(pdir), "profile": profile, "resources_lock": lock_data}
 
