@@ -1,6 +1,6 @@
 # V0.1 开发导航
 
-状态：**IN PROGRESS（M0 启动）**。当前执行 M0。各里程碑保留原任务 ID、退出条件与验收要求（已同步 2026-12-02 D06-F01～F04 裁决）。[总计划](V0.1_DEVELOPMENT_PLAN.md) 规定执行规则和交付模板；[测试矩阵](milestones/TEST_MATRIX.md) 贯穿各阶段。
+状态：**IN PROGRESS（M0 核心探针 PASS / M1a PASS / M1b TODO）**。已完成 M0 核心探针与 M1a 首章文学闭环（见 [M0 验证报告](M0_VALIDATION_REPORT.md)、[M1a 验证报告](M1A_VALIDATION_REPORT.md)），并提前沉淀部分 M3 文学研究/文风/技法卡底座（见 [技法卡目录](../../studio/knowledge/README.md)）；待新会话补验 M0 静态配置并进入 M1b。各里程碑保留原任务 ID、退出条件与验收要求（已同步 2026-12-02 D06-F01～F04 裁决）。[总计划](V0.1_DEVELOPMENT_PLAN.md) 规定执行规则和交付模板；[测试矩阵](milestones/TEST_MATRIX.md) 贯穿各阶段。
 
 下表为阅读顺序建议，不新增任务或改变依赖。
 

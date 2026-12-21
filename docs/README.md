@@ -1,8 +1,8 @@
 # AINoval 文档中心
 
-状态：**总体设计 FROZEN（含 D06-F01～F04）/ V0.1 IN PROGRESS（M0）**。
+状态：**总体设计 FROZEN（含 D06-F01～F04）/ V0.1 IN PROGRESS（M0 核心探针 PASS、M1a PASS、策划与文风底座已增强，待 M0 静态复验与 M1b）**。
 
-D01–D06 模块总纲保留原路径、决策与章节导航；专题保存原详细规范，不构成新的总体设计模块。开发计划按 M0–M6 拆分。本次仅重组文档，不改变业务设计、不实施工程。
+D01–D06 模块总纲保留原路径、决策与章节导航；专题保存原详细规范，不构成新的总体设计模块。开发计划按 M0–M6 拆分。
 
 ## 快速入口
 
@@ -15,7 +15,7 @@ D01–D06 模块总纲保留原路径、决策与章节导航；专题保存原�
 | 章节生产 | [WF04](design/D05/04_WF04_PRODUCTION.md)、[连续生产](design/D05/05_CONTINUOUS_PRODUCTION.md) |
 | 工程与安全 | [原生集成](design/D06/02_ANTIGRAVITY_NATIVE_INTEGRATION.md)、[事务](design/D06/05_STORAGE_TRANSACTIONS_AND_RECOVERY.md)、[权限](design/D06/06_TRUST_BOUNDARY_AND_PERMISSIONS.md) |
 | 自主进化 | [进化治理](design/D02/04_EVOLUTION_GOVERNANCE.md)、[学习](design/D04/04_SELF_LEARNING_AND_EVOLUTION.md)、[WF06](design/D05/07_WF06_EVOLUTION.md)、[版本](design/D06/07_CAPABILITY_VERSIONING_AND_BUDGET.md) |
-| 开发执行 | [开发导航](development/README.md)、[M0](development/milestones/M0_PLATFORM_VALIDATION.md)、[测试矩阵](development/milestones/TEST_MATRIX.md) |
+| 开发执行 | [开发导航](development/README.md)、[M0 报告](development/M0_VALIDATION_REPORT.md)、[M1a 报告](development/M1A_VALIDATION_REPORT.md)、[技法卡目录](../studio/knowledge/README.md)、[测试矩阵](development/milestones/TEST_MATRIX.md) |
 
 ## 阅读规则
 
