@@ -1,0 +1,18 @@
+# AINoval local project configuration template.
+# Copy this file to `config/ainoval.local.yaml` (gitignored) and fill in your local secrets.
+# Environment variables (e.g. ZHUQUE_API_KEY / EDGEONE_API_KEY / ZHUQUE_KEY_FILE)
+# still take precedence over this file.
+
+schema_version: "0.1.0"
+
+zhuque:
+  # Optional Tencent EdgeOne Zhuque AI text detection (advisory signal only).
+  endpoint: "https://ai-gateway.edgeone.link/v1/providers/zhuque-text/classify"
+  # Leave blank here; put your real `sk-...` key in `config/ainoval.local.yaml`
+  # or set ZHUQUE_API_KEY / EDGEONE_API_KEY in your environment.
+  api_key: ""
+  # Alternatively, point to a local untracked file containing the `sk-...` key.
+  key_file: ""
+  is_merge: true
+  strip_heading: true
+  timeout: 30

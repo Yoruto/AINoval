@@ -1,6 +1,5 @@
-# Private novel projects, manuscripts, references & local authoritative stores (NEVER commit)
+# Private novel projects, manuscripts & local authoritative stores (NEVER commit)
 novels/
-references/
 AINovalProjects/
 AINovalLocal/
 .ainoval/
@@ -43,3 +42,7 @@ Thumbs.db
 .env.*
 *.pem
 *.key
+config/*.local.yaml
+config/*.local.yml
+config/*.local.json
+config/ainoval.yaml

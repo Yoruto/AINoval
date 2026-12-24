@@ -172,3 +172,42 @@ def test_structure_ledger_and_low_res_chapter_contract(tmp_path: Path, capsys: p
     cli_out = json.loads(capsys.readouterr().out)
     assert cli_out["contract"]["chapter_archetype"] == "dialogue_misdirection"
     assert cli_out["contract"]["arc_position"] == "build"
+
+
+def test_local_config_zhuque_resolution_and_redacted_show(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("ZHUQUE_API_KEY", raising=False)
+    monkeypatch.delenv("EDGEONE_API_KEY", raising=False)
+    monkeypatch.delenv("ZHUQUE_KEY_FILE", raising=False)
+    monkeypatch.delenv("AINOVAL_CONFIG", raising=False)
+
+    cfg_dir = tmp_path / "config"
+    cfg_dir.mkdir()
+    local_cfg = cfg_dir / "ainoval.local.yaml"
+    local_cfg.write_text(
+        'schema_version: "0.1.0"\n'
+        "zhuque:\n"
+        '  endpoint: "https://example.invalid/zhuque"\n'
+        '  api_key: "sk-local-cfg-secret-999"\n'
+        "  is_merge: false\n"
+        "  timeout: 15\n",
+        encoding="utf-8",
+    )
+
+    assert resolve_api_key(root=tmp_path) == "sk-local-cfg-secret-999"
+
+    rc = main(["--root", str(tmp_path), "config", "show"])
+    assert rc == 0
+    raw_out = capsys.readouterr().out
+    assert "sk-local-cfg-secret-999" not in raw_out
+    data = json.loads(raw_out)
+    assert data["zhuque"]["api_key_configured"] is True
+    assert data["zhuque"]["api_key_source"] == "config_api_key"
+    assert data["zhuque"]["endpoint"] == "https://example.invalid/zhuque"
+    assert data["zhuque"]["is_merge"] is False
+    assert data["zhuque"]["timeout"] == 15
+
+    # Env var still takes precedence over local YAML config.
+    monkeypatch.setenv("ZHUQUE_API_KEY", "sk-env-override-111")
+    assert resolve_api_key(root=tmp_path) == "sk-env-override-111"

@@ -1,0 +1,682 @@
+{
+  "references": [
+    {
+      "id": "ref-tianqi-yubao",
+      "title": "天启预报",
+      "author": "风月",
+      "metrics": {
+        "chapter_count": 1647,
+        "total_zh_chars": 5455908,
+        "chapter_zh": {
+          "mean": 3312.63,
+          "median": 2966.0,
+          "stdev": 924.46,
+          "cv": 0.279,
+          "p25": 2789.0,
+          "p75": 3540.0
+        },
+        "paragraph_count": 213149,
+        "paragraph_zh": {
+          "mean": 25.6,
+          "median": 20.0,
+          "stdev": 19.14,
+          "cv": 0.748,
+          "p25": 10.0,
+          "p75": 39.0
+        },
+        "short_para_le15_ratio": 0.3967,
+        "short_para_le20_ratio": 0.5018,
+        "long_para_ge120_ratio": 0.0004,
+        "sentence_count": 238363,
+        "sentence_zh": {
+          "mean": 22.89,
+          "median": 19.0,
+          "stdev": 17.12,
+          "cv": 0.748,
+          "p25": 9.0,
+          "p75": 34.0
+        },
+        "short_sent_le10_ratio": 0.2907,
+        "long_sent_ge40_ratio": 0.1799,
+        "dialogue_para_ratio": 0.2545,
+        "bare_dialogue_among_dialogue_ratio": 0.5144,
+        "max_bare_dialogue_streak": 16,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.2119,
+        "de_per_100_zh": 5.359,
+        "comma_per_100_zh": 6.438,
+        "onomatopoeia_per_10k_zh": 6.23,
+        "colloquial_particles_per_10k_zh": 50.29,
+        "ai_transition_total_per_10k_zh": 9.593,
+        "ai_transition_breakdown_per_10k_zh": {
+          "紧接着": 5.466,
+          "骤然": 2.923,
+          "死死": 0.889,
+          "话音未落": 0.176,
+          "赫然": 0.09,
+          "顺势": 0.04,
+          "紧跟着": 0.005,
+          "就在那一刹": 0.004
+        },
+        "ai_cliche_total_per_10k_zh": 0.013,
+        "ai_cliche_breakdown_per_10k_zh": {
+          "眼中闪过一丝": 0.011,
+          "不知过了多久": 0.002
+        }
+      },
+      "opening_3_chapters_metrics": {
+        "chapter_count": 3,
+        "total_zh_chars": 10436,
+        "chapter_zh": {
+          "mean": 3478.67,
+          "median": 3386.0,
+          "stdev": 132.47,
+          "cv": 0.038,
+          "p25": 3384.0,
+          "p75": 3386.0
+        },
+        "paragraph_count": 379,
+        "paragraph_zh": {
+          "mean": 27.54,
+          "median": 21.0,
+          "stdev": 22.49,
+          "cv": 0.817,
+          "p25": 9.0,
+          "p75": 40.0
+        },
+        "short_para_le15_ratio": 0.3879,
+        "short_para_le20_ratio": 0.4855,
+        "long_para_ge120_ratio": 0.0026,
+        "sentence_count": 421,
+        "sentence_zh": {
+          "mean": 24.79,
+          "median": 19.0,
+          "stdev": 20.33,
+          "cv": 0.82,
+          "p25": 8.0,
+          "p75": 37.0
+        },
+        "short_sent_le10_ratio": 0.2898,
+        "long_sent_ge40_ratio": 0.2138,
+        "dialogue_para_ratio": 0.3325,
+        "bare_dialogue_among_dialogue_ratio": 0.6032,
+        "max_bare_dialogue_streak": 5,
+        "chapters_with_3plus_bare_dialogue_ratio": 1.0,
+        "de_per_100_zh": 3.823,
+        "comma_per_100_zh": 6.708,
+        "onomatopoeia_per_10k_zh": 7.67,
+        "colloquial_particles_per_10k_zh": 67.08,
+        "ai_transition_total_per_10k_zh": 10.54,
+        "ai_transition_breakdown_per_10k_zh": {
+          "紧接着": 7.666,
+          "骤然": 2.875
+        },
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      }
+    },
+    {
+      "id": "ref-longzu-1-3",
+      "title": "龙族（1-3合集）",
+      "author": "江南",
+      "metrics": {
+        "chapter_count": 91,
+        "total_zh_chars": 1586863,
+        "chapter_zh": {
+          "mean": 17438.05,
+          "median": 15638.0,
+          "stdev": 9644.46,
+          "cv": 0.553,
+          "p25": 11327.0,
+          "p75": 20945.0
+        },
+        "paragraph_count": 26557,
+        "paragraph_zh": {
+          "mean": 59.75,
+          "median": 44.0,
+          "stdev": 53.27,
+          "cv": 0.891,
+          "p25": 23.0,
+          "p75": 75.0
+        },
+        "short_para_le15_ratio": 0.1456,
+        "short_para_le20_ratio": 0.2179,
+        "long_para_ge120_ratio": 0.1299,
+        "sentence_count": 59208,
+        "sentence_zh": {
+          "mean": 26.8,
+          "median": 22.0,
+          "stdev": 20.99,
+          "cv": 0.783,
+          "p25": 11.0,
+          "p75": 37.0
+        },
+        "short_sent_le10_ratio": 0.246,
+        "long_sent_ge40_ratio": 0.224,
+        "dialogue_para_ratio": 0.6053,
+        "bare_dialogue_among_dialogue_ratio": 0.1636,
+        "max_bare_dialogue_streak": 14,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.8462,
+        "de_per_100_zh": 4.404,
+        "comma_per_100_zh": 5.63,
+        "onomatopoeia_per_10k_zh": 3.35,
+        "colloquial_particles_per_10k_zh": 35.54,
+        "ai_transition_total_per_10k_zh": 1.015,
+        "ai_transition_breakdown_per_10k_zh": {
+          "死死": 0.536,
+          "骤然": 0.284,
+          "赫然": 0.05,
+          "紧跟着": 0.038,
+          "顺势": 0.038,
+          "几乎同时": 0.025,
+          "紧接着": 0.025,
+          "话音未落": 0.019
+        },
+        "ai_cliche_total_per_10k_zh": 0.025,
+        "ai_cliche_breakdown_per_10k_zh": {
+          "不知过了多久": 0.019,
+          "深吸一口气.*?明白": 0.006
+        }
+      },
+      "opening_3_chapters_metrics": {
+        "chapter_count": 3,
+        "total_zh_chars": 55273,
+        "chapter_zh": {
+          "mean": 18424.33,
+          "median": 22434.0,
+          "stdev": 12726.91,
+          "cv": 0.691,
+          "p25": 1224.0,
+          "p75": 22434.0
+        },
+        "paragraph_count": 1241,
+        "paragraph_zh": {
+          "mean": 44.54,
+          "median": 32.0,
+          "stdev": 39.05,
+          "cv": 0.877,
+          "p25": 18.0,
+          "p75": 57.0
+        },
+        "short_para_le15_ratio": 0.199,
+        "short_para_le20_ratio": 0.2973,
+        "long_para_ge120_ratio": 0.0588,
+        "sentence_count": 2449,
+        "sentence_zh": {
+          "mean": 22.57,
+          "median": 17.0,
+          "stdev": 19.83,
+          "cv": 0.879,
+          "p25": 8.0,
+          "p75": 32.0
+        },
+        "short_sent_le10_ratio": 0.3467,
+        "long_sent_ge40_ratio": 0.1654,
+        "dialogue_para_ratio": 0.6245,
+        "bare_dialogue_among_dialogue_ratio": 0.1368,
+        "max_bare_dialogue_streak": 8,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.6667,
+        "de_per_100_zh": 4.015,
+        "comma_per_100_zh": 6.231,
+        "onomatopoeia_per_10k_zh": 3.62,
+        "colloquial_particles_per_10k_zh": 52.29,
+        "ai_transition_total_per_10k_zh": 0.543,
+        "ai_transition_breakdown_per_10k_zh": {
+          "骤然": 0.181,
+          "赫然": 0.181,
+          "死死": 0.181
+        },
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      }
+    },
+    {
+      "id": "ref-yongbing-tianxia",
+      "title": "佣兵天下",
+      "author": "说不得大师",
+      "metrics": {
+        "chapter_count": 540,
+        "total_zh_chars": 2178350,
+        "chapter_zh": {
+          "mean": 4033.98,
+          "median": 3743.0,
+          "stdev": 1125.04,
+          "cv": 0.279,
+          "p25": 3414.0,
+          "p75": 4440.0
+        },
+        "paragraph_count": 30561,
+        "paragraph_zh": {
+          "mean": 71.28,
+          "median": 60.0,
+          "stdev": 52.4,
+          "cv": 0.735,
+          "p25": 33.0,
+          "p75": 97.0
+        },
+        "short_para_le15_ratio": 0.0904,
+        "short_para_le20_ratio": 0.1329,
+        "long_para_ge120_ratio": 0.1531,
+        "sentence_count": 55585,
+        "sentence_zh": {
+          "mean": 39.19,
+          "median": 32.0,
+          "stdev": 30.33,
+          "cv": 0.774,
+          "p25": 17.0,
+          "p75": 54.0
+        },
+        "short_sent_le10_ratio": 0.1461,
+        "long_sent_ge40_ratio": 0.4057,
+        "dialogue_para_ratio": 0.346,
+        "bare_dialogue_among_dialogue_ratio": 0.1128,
+        "max_bare_dialogue_streak": 9,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.1667,
+        "de_per_100_zh": 3.955,
+        "comma_per_100_zh": 5.888,
+        "onomatopoeia_per_10k_zh": 3.13,
+        "colloquial_particles_per_10k_zh": 31.34,
+        "ai_transition_total_per_10k_zh": 1.832,
+        "ai_transition_breakdown_per_10k_zh": {
+          "骤然": 0.606,
+          "紧接着": 0.427,
+          "死死": 0.418,
+          "赫然": 0.129,
+          "紧跟着": 0.073,
+          "几乎同时": 0.069,
+          "话音未落": 0.06,
+          "顺势": 0.05
+        },
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      },
+      "opening_3_chapters_metrics": {
+        "chapter_count": 3,
+        "total_zh_chars": 4975,
+        "chapter_zh": {
+          "mean": 1658.33,
+          "median": 1100.0,
+          "stdev": 870.73,
+          "cv": 0.525,
+          "p25": 987.0,
+          "p75": 1100.0
+        },
+        "paragraph_count": 73,
+        "paragraph_zh": {
+          "mean": 68.15,
+          "median": 63.0,
+          "stdev": 41.16,
+          "cv": 0.604,
+          "p25": 36.0,
+          "p75": 88.0
+        },
+        "short_para_le15_ratio": 0.0822,
+        "short_para_le20_ratio": 0.1096,
+        "long_para_ge120_ratio": 0.137,
+        "sentence_count": 114,
+        "sentence_zh": {
+          "mean": 43.64,
+          "median": 36.0,
+          "stdev": 28.03,
+          "cv": 0.642,
+          "p25": 21.0,
+          "p75": 64.0
+        },
+        "short_sent_le10_ratio": 0.0702,
+        "long_sent_ge40_ratio": 0.4737,
+        "dialogue_para_ratio": 0.3562,
+        "bare_dialogue_among_dialogue_ratio": 0.0385,
+        "max_bare_dialogue_streak": 1,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.0,
+        "de_per_100_zh": 4.302,
+        "comma_per_100_zh": 5.608,
+        "onomatopoeia_per_10k_zh": 0.0,
+        "colloquial_particles_per_10k_zh": 114.57,
+        "ai_transition_total_per_10k_zh": 0.0,
+        "ai_transition_breakdown_per_10k_zh": {},
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      }
+    },
+    {
+      "id": "ref-feitu-jueqi",
+      "title": "废土崛起",
+      "author": "通吃道人",
+      "metrics": {
+        "chapter_count": 1929,
+        "total_zh_chars": 3958878,
+        "chapter_zh": {
+          "mean": 2052.3,
+          "median": 2011.0,
+          "stdev": 249.23,
+          "cv": 0.121,
+          "p25": 1935.0,
+          "p75": 2111.0
+        },
+        "paragraph_count": 74700,
+        "paragraph_zh": {
+          "mean": 53.0,
+          "median": 58.0,
+          "stdev": 23.01,
+          "cv": 0.434,
+          "p25": 38.0,
+          "p75": 71.0
+        },
+        "short_para_le15_ratio": 0.105,
+        "short_para_le20_ratio": 0.1382,
+        "long_para_ge120_ratio": 0.0,
+        "sentence_count": 150274,
+        "sentence_zh": {
+          "mean": 26.34,
+          "median": 25.0,
+          "stdev": 14.37,
+          "cv": 0.546,
+          "p25": 16.0,
+          "p75": 35.0
+        },
+        "short_sent_le10_ratio": 0.137,
+        "long_sent_ge40_ratio": 0.1761,
+        "dialogue_para_ratio": 0.3695,
+        "bare_dialogue_among_dialogue_ratio": 0.256,
+        "max_bare_dialogue_streak": 14,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.4303,
+        "de_per_100_zh": 4.313,
+        "comma_per_100_zh": 4.936,
+        "onomatopoeia_per_10k_zh": 6.0,
+        "colloquial_particles_per_10k_zh": 43.69,
+        "ai_transition_total_per_10k_zh": 1.074,
+        "ai_transition_breakdown_per_10k_zh": {
+          "死死": 0.336,
+          "骤然": 0.296,
+          "顺势": 0.174,
+          "紧跟着": 0.131,
+          "赫然": 0.101,
+          "紧接着": 0.025,
+          "几乎同时": 0.005,
+          "话音未落": 0.005
+        },
+        "ai_cliche_total_per_10k_zh": 0.01,
+        "ai_cliche_breakdown_per_10k_zh": {
+          "眼中闪过一丝": 0.005,
+          "不知过了多久": 0.005
+        }
+      },
+      "opening_3_chapters_metrics": {
+        "chapter_count": 3,
+        "total_zh_chars": 6971,
+        "chapter_zh": {
+          "mean": 2323.67,
+          "median": 2475.0,
+          "stdev": 264.31,
+          "cv": 0.114,
+          "p25": 1952.0,
+          "p75": 2475.0
+        },
+        "paragraph_count": 125,
+        "paragraph_zh": {
+          "mean": 55.77,
+          "median": 59.0,
+          "stdev": 21.46,
+          "cv": 0.385,
+          "p25": 38.0,
+          "p75": 74.0
+        },
+        "short_para_le15_ratio": 0.048,
+        "short_para_le20_ratio": 0.072,
+        "long_para_ge120_ratio": 0.0,
+        "sentence_count": 298,
+        "sentence_zh": {
+          "mean": 23.39,
+          "median": 22.0,
+          "stdev": 13.28,
+          "cv": 0.568,
+          "p25": 13.0,
+          "p75": 32.0
+        },
+        "short_sent_le10_ratio": 0.1779,
+        "long_sent_ge40_ratio": 0.1208,
+        "dialogue_para_ratio": 0.296,
+        "bare_dialogue_among_dialogue_ratio": 0.1081,
+        "max_bare_dialogue_streak": 1,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.0,
+        "de_per_100_zh": 4.088,
+        "comma_per_100_zh": 5.293,
+        "onomatopoeia_per_10k_zh": 2.87,
+        "colloquial_particles_per_10k_zh": 51.64,
+        "ai_transition_total_per_10k_zh": 2.869,
+        "ai_transition_breakdown_per_10k_zh": {
+          "紧接着": 1.435,
+          "紧跟着": 1.435
+        },
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      }
+    },
+    {
+      "id": "ref-shenhai-yujin",
+      "title": "深海余烬",
+      "author": "远瞳",
+      "metrics": {
+        "chapter_count": 860,
+        "total_zh_chars": 2268527,
+        "chapter_zh": {
+          "mean": 2637.82,
+          "median": 2675.5,
+          "stdev": 283.32,
+          "cv": 0.107,
+          "p25": 2537.0,
+          "p75": 2746.0
+        },
+        "paragraph_count": 47382,
+        "paragraph_zh": {
+          "mean": 47.88,
+          "median": 41.0,
+          "stdev": 33.47,
+          "cv": 0.699,
+          "p25": 22.0,
+          "p75": 67.0
+        },
+        "short_para_le15_ratio": 0.1547,
+        "short_para_le20_ratio": 0.2266,
+        "long_para_ge120_ratio": 0.0387,
+        "sentence_count": 60060,
+        "sentence_zh": {
+          "mean": 37.77,
+          "median": 32.0,
+          "stdev": 27.93,
+          "cv": 0.739,
+          "p25": 17.0,
+          "p75": 52.0
+        },
+        "short_sent_le10_ratio": 0.1486,
+        "long_sent_ge40_ratio": 0.3929,
+        "dialogue_para_ratio": 0.534,
+        "bare_dialogue_among_dialogue_ratio": 0.1592,
+        "max_bare_dialogue_streak": 10,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.2174,
+        "de_per_100_zh": 4.656,
+        "comma_per_100_zh": 5.277,
+        "onomatopoeia_per_10k_zh": 4.79,
+        "colloquial_particles_per_10k_zh": 20.08,
+        "ai_transition_total_per_10k_zh": 7.132,
+        "ai_transition_breakdown_per_10k_zh": {
+          "紧接着": 4.915,
+          "骤然": 0.983,
+          "死死": 0.622,
+          "话音未落": 0.22,
+          "赫然": 0.145,
+          "紧跟着": 0.119,
+          "几乎同时": 0.062,
+          "顺势": 0.044,
+          "嗓音(?:发哑|干冷|骤冷|沙哑|像)": 0.022
+        },
+        "ai_cliche_total_per_10k_zh": 0.004,
+        "ai_cliche_breakdown_per_10k_zh": {
+          "不知过了多久": 0.004
+        }
+      },
+      "opening_3_chapters_metrics": {
+        "chapter_count": 3,
+        "total_zh_chars": 7724,
+        "chapter_zh": {
+          "mean": 2574.67,
+          "median": 2510.0,
+          "stdev": 202.02,
+          "cv": 0.078,
+          "p25": 2366.0,
+          "p75": 2510.0
+        },
+        "paragraph_count": 136,
+        "paragraph_zh": {
+          "mean": 56.79,
+          "median": 51.0,
+          "stdev": 33.97,
+          "cv": 0.598,
+          "p25": 31.0,
+          "p75": 80.0
+        },
+        "short_para_le15_ratio": 0.1029,
+        "short_para_le20_ratio": 0.1838,
+        "long_para_ge120_ratio": 0.0441,
+        "sentence_count": 181,
+        "sentence_zh": {
+          "mean": 42.67,
+          "median": 37.0,
+          "stdev": 26.19,
+          "cv": 0.614,
+          "p25": 23.0,
+          "p75": 56.0
+        },
+        "short_sent_le10_ratio": 0.0773,
+        "long_sent_ge40_ratio": 0.4696,
+        "dialogue_para_ratio": 0.4191,
+        "bare_dialogue_among_dialogue_ratio": 0.193,
+        "max_bare_dialogue_streak": 3,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.3333,
+        "de_per_100_zh": 5.153,
+        "comma_per_100_zh": 4.7,
+        "onomatopoeia_per_10k_zh": 2.59,
+        "colloquial_particles_per_10k_zh": 6.47,
+        "ai_transition_total_per_10k_zh": 3.884,
+        "ai_transition_breakdown_per_10k_zh": {
+          "紧接着": 1.295,
+          "骤然": 1.295,
+          "死死": 1.295
+        },
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      }
+    }
+  ],
+  "trial_comparison": [
+    {
+      "label": "CH-0001_v1.md",
+      "metrics": {
+        "chapter_count": 1,
+        "total_zh_chars": 3306,
+        "chapter_zh": {
+          "mean": 3306.0,
+          "median": 3306.0,
+          "stdev": 0.0,
+          "cv": 0.0,
+          "p25": 3306.0,
+          "p75": 3306.0
+        },
+        "paragraph_count": 40,
+        "paragraph_zh": {
+          "mean": 82.65,
+          "median": 83.0,
+          "stdev": 39.4,
+          "cv": 0.477,
+          "p25": 48.0,
+          "p75": 106.0
+        },
+        "short_para_le15_ratio": 0.0,
+        "short_para_le20_ratio": 0.0,
+        "long_para_ge120_ratio": 0.15,
+        "sentence_count": 106,
+        "sentence_zh": {
+          "mean": 31.19,
+          "median": 29.5,
+          "stdev": 13.5,
+          "cv": 0.433,
+          "p25": 22.0,
+          "p75": 36.0
+        },
+        "short_sent_le10_ratio": 0.0377,
+        "long_sent_ge40_ratio": 0.2264,
+        "dialogue_para_ratio": 0.425,
+        "bare_dialogue_among_dialogue_ratio": 0.0,
+        "max_bare_dialogue_streak": 0,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.0,
+        "de_per_100_zh": 3.932,
+        "comma_per_100_zh": 5.989,
+        "onomatopoeia_per_10k_zh": 45.37,
+        "colloquial_particles_per_10k_zh": 0.0,
+        "ai_transition_total_per_10k_zh": 45.372,
+        "ai_transition_breakdown_per_10k_zh": {
+          "死死": 9.074,
+          "嗓音(?:发哑|干冷|骤冷|沙哑|像)": 9.074,
+          "紧接着": 6.05,
+          "赫然": 6.05,
+          "话音未落": 3.025,
+          "紧跟着": 3.025,
+          "就在那一刹": 3.025,
+          "骤然": 3.025,
+          "倏地": 3.025
+        },
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      }
+    },
+    {
+      "label": "CH-0001_v6.md",
+      "metrics": {
+        "chapter_count": 1,
+        "total_zh_chars": 2361,
+        "chapter_zh": {
+          "mean": 2361.0,
+          "median": 2361.0,
+          "stdev": 0.0,
+          "cv": 0.0,
+          "p25": 2361.0,
+          "p75": 2361.0
+        },
+        "paragraph_count": 61,
+        "paragraph_zh": {
+          "mean": 38.7,
+          "median": 29.0,
+          "stdev": 28.01,
+          "cv": 0.724,
+          "p25": 16.0,
+          "p75": 58.0
+        },
+        "short_para_le15_ratio": 0.2295,
+        "short_para_le20_ratio": 0.3443,
+        "long_para_ge120_ratio": 0.0,
+        "sentence_count": 114,
+        "sentence_zh": {
+          "mean": 20.71,
+          "median": 18.0,
+          "stdev": 13.71,
+          "cv": 0.662,
+          "p25": 10.0,
+          "p75": 28.0
+        },
+        "short_sent_le10_ratio": 0.2982,
+        "long_sent_ge40_ratio": 0.1053,
+        "dialogue_para_ratio": 0.4262,
+        "bare_dialogue_among_dialogue_ratio": 0.1154,
+        "max_bare_dialogue_streak": 1,
+        "chapters_with_3plus_bare_dialogue_ratio": 0.0,
+        "de_per_100_zh": 2.753,
+        "comma_per_100_zh": 6.861,
+        "onomatopoeia_per_10k_zh": 16.94,
+        "colloquial_particles_per_10k_zh": 42.35,
+        "ai_transition_total_per_10k_zh": 0.0,
+        "ai_transition_breakdown_per_10k_zh": {},
+        "ai_cliche_total_per_10k_zh": 0.0,
+        "ai_cliche_breakdown_per_10k_zh": {}
+      }
+    }
+  ]
+}

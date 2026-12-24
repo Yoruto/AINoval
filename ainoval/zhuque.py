@@ -15,7 +15,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-DEFAULT_ZHUQUE_ENDPOINT = "https://ai-gateway.edgeone.link/v1/providers/zhuque-text/classify"
+from ainoval.config import DEFAULT_ZHUQUE_ENDPOINT, get_zhuque_config
+
 KEY_PATTERN = re.compile(r"(sk-[A-Za-z0-9_\-]+)")
 LABEL_NAMES = {
     0: "human",
@@ -28,8 +29,13 @@ class ZhuqueError(RuntimeError):
     """Raised when Zhuque API configuration or network call fails."""
 
 
-def resolve_api_key(key_file: Path | None = None) -> str:
-    """Resolve API key from explicit key_file or env vars without logging secrets."""
+def resolve_api_key(
+    key_file: Path | None = None,
+    *,
+    root: Path | None = None,
+    config_path: Path | None = None,
+) -> str:
+    """Resolve API key from explicit key_file, env vars, or local YAML config without logging secrets."""
     if key_file is not None:
         if not key_file.exists():
             raise ZhuqueError(f"Key file not found: {key_file}")
@@ -49,8 +55,27 @@ def resolve_api_key(key_file: Path | None = None) -> str:
     if env_file:
         return resolve_api_key(Path(env_file))
 
+    try:
+        zq_cfg = get_zhuque_config(root=root, config_path=config_path)
+    except (FileNotFoundError, ValueError) as exc:
+        raise ZhuqueError(str(exc)) from exc
+
+    cfg_key = zq_cfg["api_key"]
+    if cfg_key:
+        m = KEY_PATTERN.search(cfg_key)
+        return m.group(1) if m else cfg_key
+
+    cfg_key_file = zq_cfg["key_file"]
+    if cfg_key_file:
+        kp = Path(cfg_key_file)
+        if not kp.is_absolute() and root is not None:
+            kp = root / kp
+        return resolve_api_key(kp)
+
     raise ZhuqueError(
-        "Zhuque API key not configured. Set ZHUQUE_API_KEY / ZHUQUE_KEY_FILE or pass --key-file <path>."
+        "Zhuque API key not configured. Set ZHUQUE_API_KEY / ZHUQUE_KEY_FILE, "
+        "configure config/ainoval.local.yaml (see config/ainoval.example.yaml), "
+        "or pass --key-file <path>."
     )
 
 
@@ -126,16 +151,26 @@ def detect_zhuque_text(
 def detect_zhuque_file(
     path: Path,
     key_file: Path | None = None,
-    is_merge: bool = True,
-    strip_heading: bool = True,
+    is_merge: bool | None = None,
+    strip_heading: bool | None = None,
+    *,
+    root: Path | None = None,
+    config_path: Path | None = None,
 ) -> dict[str, Any]:
-    api_key = resolve_api_key(key_file=key_file)
+    try:
+        zq_cfg = get_zhuque_config(root=root, config_path=config_path)
+    except (FileNotFoundError, ValueError) as exc:
+        raise ZhuqueError(str(exc)) from exc
+
+    api_key = resolve_api_key(key_file=key_file, root=root, config_path=config_path)
     text = path.read_text(encoding="utf-8")
     res = detect_zhuque_text(
         text=text,
         api_key=api_key,
-        is_merge=is_merge,
-        strip_heading=strip_heading,
+        endpoint=zq_cfg["endpoint"],
+        is_merge=zq_cfg["is_merge"] if is_merge is None else is_merge,
+        strip_heading=zq_cfg["strip_heading"] if strip_heading is None else strip_heading,
+        timeout=zq_cfg["timeout"],
     )
     res["file"] = str(path)
     return res

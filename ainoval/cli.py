@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from ainoval import __version__
+from ainoval.config import summarize_config
 from ainoval.context import build_role_context, prepare_chapter_contract
 from ainoval.project import ProjectError, get_project_status, init_project
 from ainoval.validation import check_manuscript_file
@@ -80,16 +81,30 @@ def cmd_chapter_prepare(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_config_show(args: argparse.Namespace) -> int:
+    cfg_path = Path(args.config).resolve() if args.config else None
+    try:
+        res = summarize_config(root=Path(args.root).resolve(), config_path=cfg_path)
+    except (FileNotFoundError, ValueError) as exc:
+        _print_json({"error": str(exc)})
+        return 2
+    _print_json(res)
+    return 0
+
+
 def cmd_chapter_check(args: argparse.Namespace) -> int:
     target = Path(args.file).resolve()
     res = check_manuscript_file(target, min_chars=args.min_chars)
     if args.zhuque:
         kf = Path(args.key_file).resolve() if args.key_file else None
+        cfg_path = Path(args.config).resolve() if args.config else None
         res["zhuque_advisory"] = detect_zhuque_file(
             target,
             key_file=kf,
-            is_merge=not args.no_merge,
-            strip_heading=not args.keep_heading,
+            is_merge=False if args.no_merge else None,
+            strip_heading=False if args.keep_heading else None,
+            root=Path(args.root).resolve(),
+            config_path=cfg_path,
         )
     _print_json(res)
     return 0 if res["passed"] else 2
@@ -98,11 +113,14 @@ def cmd_chapter_check(args: argparse.Namespace) -> int:
 def cmd_chapter_zhuque(args: argparse.Namespace) -> int:
     target = Path(args.file).resolve()
     kf = Path(args.key_file).resolve() if args.key_file else None
+    cfg_path = Path(args.config).resolve() if args.config else None
     res = detect_zhuque_file(
         target,
         key_file=kf,
-        is_merge=not args.no_merge,
-        strip_heading=not args.keep_heading,
+        is_merge=False if args.no_merge else None,
+        strip_heading=False if args.keep_heading else None,
+        root=Path(args.root).resolve(),
+        config_path=cfg_path,
     )
     _print_json(res)
     return 0
@@ -128,6 +146,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_doc = sub.add_parser("doctor", help="Inspect environment and workspace readiness")
     p_doc.set_defaults(func=cmd_doctor)
+
+    p_cfg = sub.add_parser("config", help="Inspect local project configuration (secrets redacted)")
+    cfg_sub = p_cfg.add_subparsers(dest="action", required=True)
+    p_cfg_show = cfg_sub.add_parser("show", help="Show resolved config without exposing secret values")
+    p_cfg_show.add_argument("--config", default=None, help="Optional explicit YAML config path")
+    p_cfg_show.set_defaults(func=cmd_config_show)
 
     p_proj = sub.add_parser("project", help="Project lifecycle commands")
     proj_sub = p_proj.add_subparsers(dest="action", required=True)
@@ -158,6 +182,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_chk.add_argument("file")
     p_chk.add_argument("--min-chars", type=int, default=1200)
     p_chk.add_argument("--zhuque", action="store_true", help="Include optional Tencent Zhuque advisory check")
+    p_chk.add_argument("--config", default=None, help="Optional local YAML config file path")
     p_chk.add_argument("--key-file", default=None, help="Optional local file containing Zhuque sk-... key")
     p_chk.add_argument("--no-merge", action="store_true", help="Disable paragraph merging in Zhuque API")
     p_chk.add_argument("--keep-heading", action="store_true", help="Keep leading Markdown '#' heading")
@@ -165,6 +190,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_zq = chap_sub.add_parser("zhuque", help="Run optional Tencent Zhuque advisory text check")
     p_zq.add_argument("file")
+    p_zq.add_argument("--config", default=None, help="Optional local YAML config file path")
     p_zq.add_argument("--key-file", default=None, help="Optional local file containing Zhuque sk-... key")
     p_zq.add_argument("--no-merge", action="store_true", help="Disable paragraph merging in Zhuque API")
     p_zq.add_argument("--keep-heading", action="store_true", help="Keep leading Markdown '#' heading")
